@@ -1,0 +1,311 @@
+:root {
+    --bg-color: #F2F2F0;
+    --card-bg: #FFFFFF;
+    --text-primary: #181818;
+    --text-secondary: #767672;
+    --border-color: #E2E2DF;
+    --accent-orange: #E84A27; /* Khas Bauhaus / Dieter Rams */
+    --accent-blue: #2B6CB0;
+    --switch-off: #D6D6D2;
+    --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --shadow-knob: 0 2px 5px rgba(0, 0, 0, 0.2), 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 24px;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 16px;
+    border-bottom: 1.5px solid var(--text-primary);
+}
+
+.badge {
+    font-family: "SF Mono", "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    display: block;
+    margin-bottom: 4px;
+}
+
+h1 {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: "SF Mono", monospace;
+    font-size: 11px;
+    color: var(--text-secondary);
+    background: var(--card-bg);
+    padding: 6px 12px;
+    border-radius: 99px;
+    border: 1px solid var(--border-color);
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--text-secondary);
+}
+
+.dot.active {
+    background-color: #2E9E5B;
+    box-shadow: 0 0 0 3px rgba(46, 158, 91, 0.15);
+}
+
+/* Cards */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: var(--shadow-subtle);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Sensor Grid */
+.sensor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.label, .unit {
+    font-family: "SF Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+}
+
+.value {
+    font-size: 44px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+}
+
+.bar-container {
+    width: 100%;
+    height: 4px;
+    background-color: var(--bg-color);
+    border-radius: 2px;
+    margin-top: 16px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background-color: var(--accent-orange);
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bar-fill.accent-blue {
+    background-color: var(--accent-blue);
+}
+
+/* Relay Controls */
+.section-title {
+    font-family: "SF Mono", monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.relay-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.relay-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 150px;
+}
+
+.relay-card.is-on {
+    border-color: var(--text-primary);
+}
+
+.relay-id {
+    font-family: "SF Mono", monospace;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.relay-name {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 4px 0 6px 0;
+}
+
+.relay-state {
+    font-family: "SF Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.relay-card.is-on .relay-state {
+    color: var(--accent-orange);
+}
+
+/* Tactile Switch (Apple / Braun Hybrid) */
+.tactile-switch {
+    position: relative;
+    display: inline-block;
+    width: 56px;
+    height: 32px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.tactile-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    background-color: var(--switch-off);
+    border-radius: 99px;
+    transition: background-color 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.12);
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    height: 26px;
+    width: 26px;
+    left: 3px;
+    bottom: 3px;
+    background-color: #FFFFFF;
+    border-radius: 50%;
+    box-shadow: var(--shadow-knob);
+    transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+input:checked + .slider {
+    background-color: var(--accent-orange);
+}
+
+input:checked + .slider::before {
+    transform: translateX(24px);
+}
+
+.tactile-switch:active .slider::before {
+    width: 30px;
+}
+
+input:checked + .tactile-switch:active .slider::before {
+    transform: translateX(20px);
+}
+
+/* Footer Log */
+.console-log {
+    font-family: "SF Mono", monospace;
+    font-size: 12px;
+    color: var(--text-secondary);
+    background: var(--card-bg);
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    gap: 8px;
+}
+
+.log-prefix {
+    color: var(--accent-orange);
+    font-weight: bold;
+}
+
+/* Responsive Mobile */
+@media (max-width: 600px) {
+    .sensor-grid,
+    .relay-grid {
+        grid-template-columns: 1fr;
+    }
+    .relay-card {
+        flex-direction: row;
+        align-items: center;
+        min-height: auto;
+    }
+    .tactile-switch {
+        margin-top: 0;
+    }
+}
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-mini {
+    font-family: "SF Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--text-primary);
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 99px;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-mini:hover {
+    border-color: var(--text-primary);
+}
+
+.btn-mini:active {
+    background-color: var(--bg-color);
+}
